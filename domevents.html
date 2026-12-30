@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom events</title>
+</head>
+<body>
+    <script>
+        // Create div element
+        const divElement = document.createElement("div");
+        divElement.id = "main";
+        divElement.style.backgroundColor = "lightblue";
+        divElement.style.width = "500px";
+        divElement.style.height = "200px";
+        divElement.style.padding = "25px";
+        divElement.style.borderRadius = "15px";
+
+        // Create h1 element
+        const h1Element = document.createElement("h1");
+        h1Element.textContent = "Dom event";
+        h1Element.style.color = "red";
+
+        // Create button element
+        const btnElement = document.createElement("button");
+        btnElement.textContent = "click me";
+
+        // Append elements in the desired order
+        document.body.appendChild(divElement);
+        divElement.appendChild(h1Element);
+        divElement.appendChild(btnElement);
+    </script>
+</body>
+</html>

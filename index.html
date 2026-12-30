@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT DASHBOARD</title>
+    <style>
+        * {
+            
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+        }
+
+        html {
+         
+            scroll-behavior: smooth;
+        
+        }
+
+        body {
+        
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f7f6;
+            color: #333;
+            text-transform: uppercase;
+        
+        }
+
+        .sidebar {
+        
+            width: 280px;
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        
+        }
+
+        .sidebar h2:first-child {
+        
+            font-size: 22px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+            color: #38bdf8;
+        
+        }
+
+        .sidebar .info-box {
+        
+            font-size: 14px;
+            font-weight: 400;
+            color: #cbd5e1;
+            background: #0f172a;
+            padding: 12px 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+        
+        }
+
+        .sidebar .nav-links {
+        
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        
+        }
+
+        .sidebar .nav-links a {
+        
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 15px;
+        
+        }
+
+        .sidebar .nav-links a:hover {
+        
+            background-color: #334155;
+            color: #ffffff;
+        
+        }
+
+        .main {
+        
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        
+        }
+
+        .header {
+        
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        
+        }
+
+        .header input {
+        
+            width: 300px;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            text-transform: uppercase;
+        
+        }
+
+        .header input:focus {
+        
+            border-color: #3b82f6;
+        
+        }
+
+        .header .logout-btn {
+        
+            font-size: 14px;
+            font-weight: 700;
+            background-color: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        
+        }
+
+        .header .logout-btn:hover {
+        
+            background-color: #dc2626;
+        
+        }
+
+        .banner {
+        
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+        
+        }
+
+        .banner h1 {
+        
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        
+        }
+
+        .banner p {
+        
+            font-size: 16px;
+            opacity: 0.9;
+        
+        }
+
+        .card {
+        
+            background-color: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid purple;
+            line-height: 1.8;
+            font-size: 15px;
+        
+        }
+
+        .card h3 {
+        
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        
+        }
+
+        .card.education {
+        
+            background-color: violet;
+        
+        }
+
+        .card.skills {
+        
+            background-color: orange;
+        
+        }
+
+        .card.hobbies {
+        
+            background-color: green;
+        
+        }
+
+        .card.patents {
+        
+            background-color: pink;
+        
+        }
+
+        .card.contacts {
+        
+            background-color: wheat;
+        
+        }
+
+        .tag-list {
+        
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        
+        }
+
+        .tag {
+        
+            background-color: #e2e8f0;
+            color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        
+        }
+
+        ul {
+        
+            margin-left: 20px;
+        
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>MY PROFILE</h2>
+
+        <div class="nav-links">
+
+            <a href="#about">COURSE DETAILS</a>
+            <a href="#education">EDUCATION</a>
+            <a href="#skills">TECHNICAL SKILLS</a>
+            <a href="#hobbies">HOBBIES</a>
+            <a href="#contacts">CONTACTS</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="main">
+
+
+        <div class="banner">
+
+            <h1>SANJANA</h1>
+            <p>FIRST YEAR — COMPUTER SCIENCE & ENGINEERING, KLH UNIVERSITY</p>
+            <p>ID: 2610030369</p>
+
+        </div>
+
+        <br><hr>
+
+        <div class="card" id="about">
+
+            <h3>COURSE DETAILS</h3>
+
+            <p>
+
+                <strong>BRANCH:</strong> COMPUTER SCIENCE & ENGINEERING (CSE) — 1ST YEAR<br>
+                <strong>UNIVERSITY:</strong> KLH UNIVERSITY
+
+            </p>
+
+        </div>
+
+        <br><hr>
+
+        <div class="card education" id="education">
+
+            <h3>EDUCATION</h3>
+
+            <ul>
+
+                <li><strong>INTERMEDIATE:</strong> NARAYANA JUNIOR COLLEGE, HYDERABAD</li>
+                <li><strong>SCHOOLING:</strong> NARAYANA HIGH SCHOOL, HYDERABAD</li>
+
+            </ul>
+
+        </div>
+
+        <br><hr>
+
+        <div class="card skills" id="skills">
+
+            <h3>TECHNICAL SKILLS</h3>
+            <p><strong>PROGRAMMING:</strong></p>
+
+            <div class="tag-list">
+
+                <span class="tag">JAVA</span>
+                <span class="tag">C</span>
+                <span class="tag">C++</span>
+
+            </div>
+
+            <p style="margin-top: 12px;"><strong>WEB DEVELOPMENT:</strong></p>
+
+            <div class="tag-list">
+
+                <span class="tag"><a href="htmlprojects.html">HTML</a></span>
+                <span class="tag"><a href="cssprojects.html">CSS</a></span>
+                <span class="tag"><a href="javascriptproject.html">JAVASCRIPT</a></span>
+
+            </div>
+
+        </div>
+
+        <br><hr>
+
+        <div class="card hobbies" id="hobbies">
+
+            <h3>HOBBIES</h3>
+
+            <ul>
+
+                <li>READING</li>
+                <li>WRITING</li>
+                <li>LEARNING DIFFERENT LANGUAGES</li>
+
+            </ul>
+
+        </div>
+
+        <br><hr>
+
+        <div class="card contacts" id="contacts">
+
+            <h3>CONTACTS</h3>
+
+            <ul>
+
+                <li><strong>PHONE:</strong> +91 9876543210</li>
+                <li><strong>EMAIL:</strong> mdimplesrisanjana.klu.edu.in</li>
+
+            </ul>
+
+        </div>
+
+        <br><hr>
+
+    </div>
+
+</body>
+
+</html>

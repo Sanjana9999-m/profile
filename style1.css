@@ -1,0 +1,17 @@
+body{
+    background-color: rgb(74, 172, 112);
+}
+#main-heading
+{
+    font-family: 'Times New Roman', Times, serif;
+    color:brown;
+    text-align: center;
+    padding:20px;
+    border: 10px solid rgb(204, 130, 238);
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 40px;
+    font-weight: bolder;
+    text-decoration: underline; 
+
+}

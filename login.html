@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-300 mb-3">
+  <div class="bg-blue-300 m-auto w-1/2 min-h-screen mt-3 p-6 rounded-xl text-center">
+    <h1 class="text-blue-800 text-center font-bold text-2xl mb-4">Login Form</h1>
+    
+    <form id="loginform">
+      <div class="text-center m-3">
+        <label for="name" class="font-bold p-2">Name</label>
+        <input type="text" id="name" class="rounded border-2 border-black px-2 py-1">
+        <br>
+        <span id="namemsg" class="text-red-700 font-bold text-sm"></span>
+      </div>
+
+      <div class="text-center m-3">
+        <label for="password" class="font-bold p-2">Password</label>
+        <input type="password" id="password" class="rounded border-2 border-black px-2 py-1">
+        <br>
+        <span id="pwdmsg" class="text-red-700 font-bold text-sm"></span>
+      </div>
+
+      <button type="submit" id="loginbtn" class="bg-blue-800 text-white font-bold rounded px-4 py-2 mt-4">Login</button>
+      <br>
+      <span id="loginmsg" class="text-red-700 font-bold text-sm block mt-2"></span>
+    </form>
+  </div>
+
+  <script>
+    const loginform = document.getElementById("loginform");
+    const nameInput = document.getElementById("name");
+    const passwordInput = document.getElementById("password");
+    const namemsg = document.getElementById("namemsg");
+    const pwdmsg = document.getElementById("pwdmsg");
+    const loginmsg = document.getElementById("loginmsg");
+
+    const validUser = "poiuytrewq";
+    const validPass = "plmkoi";
+
+    // Name validation
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim() === "") {
+        namemsg.textContent = "Name should not be empty";
+      } else {
+        namemsg.textContent = "Valid";
+      }
+    });
+
+    // Password validation
+    passwordInput.addEventListener("input", function () {
+      if (passwordInput.value === "") {
+        pwdmsg.textContent = "Password is required";
+      } else if (passwordInput.value.length < 6) {
+        pwdmsg.textContent = "Password length should be at least 6 characters";
+      } else {
+        pwdmsg.textContent = "Valid";
+      }
+    });
+
+    // Form submission validation
+    loginform.addEventListener("submit", function (event) {
+      event.preventDefault(); // Prevents the page from reloading
+
+      if (nameInput.value.trim() === "") {
+        namemsg.textContent = "Name is required";
+      }
+      if (passwordInput.value === "") {
+        pwdmsg.textContent = "Password is required";
+      }
+
+      if (nameInput.value === validUser && passwordInput.value === validPass) {
+        loginmsg.textContent = "Valid credentials";
+      } else {
+        loginmsg.textContent = "Invalid credentials";
+      }
+    });
+  </script>
+</body>
+</html>
